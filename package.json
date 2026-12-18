@@ -1,0 +1,9 @@
+{
+  "name": "tim-khidmat-latifa-web",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Pembungkus Vercel dan arsip repository GitHub untuk aplikasi Web App Google Apps Script Tim Khidmat Latifa.",
+  "scripts": {
+    "build": "echo Static Vercel wrapper ready in public/"
+  }
+}

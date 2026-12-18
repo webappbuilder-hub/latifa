@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tim Khidmat Latifa - Sistem Affiliator Umrah, Tour &amp; Travel</title>
+  <meta name="description" content="Portal Resmi Affiliator Umrah, Haji Khusus, Tour & Travel Tim Khidmat Latifa.">
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1r4g0UZ4AhZx52QXRER4dfvn-VZ3h_9Yg&sz=w128">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    #appFrame {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: 0;
+      display: block;
+      background-color: #F8FAFC;
+    }
+    .overlay-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 100%);
+      transition: opacity 0.28s ease;
+    }
+    .overlay-screen.hidden {
+      display: none;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 35px -12px rgba(20, 111, 184, 0.14);
+    }
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 14px;
+    }
+    .logo-img {
+      height: 60px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 6px;
+    }
+    p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #475569;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #DBEAFE;
+      border-top-color: #146FB8;
+      border-radius: 50%;
+      margin: 18px auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background-color: #146FB8;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #0F5A96;
+    }
+    .code-box {
+      margin-top: 14px;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-align: left;
+      overflow-x: auto;
+    }
+    .fallback-pill {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+    }
+    .fallback-pill:hover {
+      background: #146FB8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR SPLASH LOADING -->
+  <div id="splashScreen" class="overlay-screen">
+    <div class="card">
+      <div class="logo-wrap">
+        <img id="splashLogo" class="logo-img" src="https://drive.google.com/thumbnail?id=1r4g0UZ4AhZx52QXRER4dfvn-VZ3h_9Yg&sz=w500" alt="Logo Tim Khidmat Latifa" referrerpolicy="no-referrer">
+      </div>
+      <h1 id="splashTitle">Tim Khidmat Latifa</h1>
+      <p id="splashDesc">Portal Resmi Affiliator Umrah, Haji Khusus, Tour &amp; Travel</p>
+      <div class="spinner"></div>
+      <p>Memuat aplikasi...</p>
+    </div>
+  </div>
+
+  <!-- LAYAR PANDUAN JIKA URL GAS BELUM DIISI -->
+  <div id="setupScreen" class="overlay-screen hidden">
+    <div class="card">
+      <div class="logo-wrap">
+        <img id="setupLogo" class="logo-img" src="https://drive.google.com/thumbnail?id=1r4g0UZ4AhZx52QXRER4dfvn-VZ3h_9Yg&sz=w500" alt="Logo Tim Khidmat Latifa" referrerpolicy="no-referrer">
+      </div>
+      <h1>Konfigurasi URL Web App Diperlukan</h1>
+      <p>Pembungkus Vercel sudah aktif, namun URL Google Apps Script (<code>/exec</code>) belum ditempelkan.</p>
+      <div class="code-box">
+        // Buka file: public/config.js<br>
+        gasWebAppUrl: 'https://script.google.com/macros/s/AKfy.../exec'
+      </div>
+      <p style="margin-top: 12px;">Setelah mengubah <strong>public/config.js</strong>, lakukan commit &amp; push ke GitHub agar Vercel otomatis memperbarui tampilan.</p>
+    </div>
+  </div>
+
+  <!-- IFRAME FULLSCREEN KE GOOGLE APPS SCRIPT -->
+  <iframe id="appFrame" title="Tim Khidmat Latifa" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+  <a id="directOpenBtn" href="#" target="_blank" rel="noopener" class="fallback-pill">
+    Buka di Tab Penuh &nearr;
+  </a>
+
+  <script src="/config.js"></script>
+  <script>
+    (function() {
+      var cfg = window.LATIFA_CONFIG || {};
+      var gasUrl = String(cfg.gasWebAppUrl || '').trim();
+      var logoUrl = String(cfg.logoUrl || '').trim();
+      var fallbackSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#146FB8"/><path d="M32 14l16 9v18L32 50 16 41V23l16-9z" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><circle cx="32" cy="32" r="6" fill="#06B6D4"/></svg>'
+      );
+
+      ['splashLogo', 'setupLogo'].forEach(function(id) {
+        var img = document.getElementById(id);
+        if (img) {
+          if (logoUrl) img.src = logoUrl;
+          img.onerror = function() { img.src = fallbackSvg; };
+        }
+      });
+
+      if (cfg.appName) {
+        document.title = cfg.appName + ' - Sistem Affiliator Umrah, Tour & Travel';
+        document.getElementById('splashTitle').textContent = cfg.appName;
+      }
+      if (cfg.appDescription) {
+        document.getElementById('splashDesc').textContent = cfg.appDescription;
+      }
+
+      var splash = document.getElementById('splashScreen');
+      var setup = document.getElementById('setupScreen');
+      var frame = document.getElementById('appFrame');
+      var directBtn = document.getElementById('directOpenBtn');
+
+      var isValidGasUrl = gasUrl.indexOf('https://script.google.com/') === 0 &&
+        gasUrl.indexOf('PASTE_YOUR_GAS_WEBAPP_URL_HERE') === -1;
+
+      if (!isValidGasUrl) {
+        splash.classList.add('hidden');
+        setup.classList.remove('hidden');
+        return;
+      }
+
+      directBtn.href = gasUrl;
+      frame.src = gasUrl;
+
+      var hideSplash = function() {
+        splash.classList.add('hidden');
+        directBtn.style.display = 'inline-flex';
+      };
+
+      frame.addEventListener('load', hideSplash);
+      setTimeout(hideSplash, 5000);
+    })();
+  </script>
+</body>
+</html>
